@@ -1,0 +1,74 @@
+---
+title: "Mortality Trends by Age and Cause"
+author: "Tejas Thandi"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+source("../scripts/make_figures.R")
+
+mortality_summary <- build_mortality_summary()
+mortality_long <- build_mortality_long(mortality_summary)
+age30_34_changes <- build_age30_34_change_table(mortality_long)
+highlight_changes <- build_highlight_change_table(mortality_long)
+start_year <- min(mortality_summary$year)
+end_year <- max(mortality_summary$year)
+```
+
+## Overview
+
+This report studies how mortality patterns changed between `r start_year` and `r end_year` after collapsing the source data across education groups with population weights. The emphasis is descriptive: which causes of death moved the most, and whether those movements looked similar across age groups and sex.
+
+## Main Patterns
+
+Three patterns stand out in the weighted summaries:
+
+- Total mortality generally falls over time, especially in older age groups.
+- The category labeled `Poisonings / suicide / liver disease` rises across many younger and midlife groups even when total mortality declines.
+- Trend magnitudes differ sharply by age, which makes small-multiple views more informative than a single aggregate chart.
+
+## Figure 1: Total Mortality
+
+```{r}
+plot_total_mortality_by_age(mortality_long)
+```
+
+Most panels slope downward over time, especially for older groups. That broad decline provides useful context for the more selective increases that appear in individual causes of death.
+
+## Figure 2: Cause Patterns for Ages 30-34
+
+```{r}
+plot_age30_34_cause_trends(mortality_long)
+```
+
+Among adults ages 30 to 34, the highlighted category becomes much more prominent over time than most alternatives. In the local source data used here, the increase is visible for both men and women.
+
+## Figure 3: Highlighted Cause Across Groups
+
+```{r}
+plot_highlighted_cause_small_multiples(mortality_long)
+```
+
+The highlighted cause does not rise uniformly everywhere, but it appears repeatedly in midlife groups. That repeated upward pattern is what makes it the central descriptive finding in the project.
+
+## Figure 4: 30-34 Change Summary
+
+```{r}
+plot_age30_34_change_dotplot(age30_34_changes)
+```
+
+For ages 30 to 34, the highlighted cause records the clearest positive change between the first and last year of the sample.
+
+## Table Snapshot
+
+```{r}
+knitr::kable(head(age30_34_changes, 8), digits = 1)
+```
+
+## Limitations
+
+- The project is descriptive and does not attempt causal inference.
+- The source data arrives already aggregated by education, age, sex, and year.
+- The meaning of each cause category inherits the definitions from the original coursework data source.

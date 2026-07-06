@@ -1,0 +1,15 @@
+sex,cause,change_in_rate
+Male,Poisonings / suicide / liver disease,33.130389997926315
+Female,Poisonings / suicide / liver disease,15.7357258114996
+Male,Respiratory disease,2.1639635939587207
+Female,Respiratory disease,1.5910463214832298
+Female,Heart / circulatory disease,1.567407602787668
+Male,Heart / circulatory disease,1.0567404942868368
+Male,Cerebrovascular disease,-0.41788361458147216
+Female,Cerebrovascular disease,-0.9065155671368594
+Female,Cancer,-4.192242780856171
+Male,Cancer,-4.381671294965095
+Female,Accidents,-4.726105999034351
+Female,Other causes,-6.373383976194802
+Male,Accidents,-19.547591629408863
+Male,Other causes,-57.361719289913296
